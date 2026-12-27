@@ -13,8 +13,11 @@ _WARM_CHECK = blend_color((240, 214, 170), darken((240, 214, 170), 0.1), 0.5)
 CANVAS = 1024
 MAX_BYTES = 1024 * 1024
 def finish(image):
-    target = Path(__file__).resolve().parent / "preview.png"
+    import os as _o
+    _d = Path(_o.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"); _d.mkdir(parents=True, exist_ok=True)
+    target = _d / "entry.png"
     image.save(target, format="PNG", optimize=True)
+    target.chmod(0o644)
     size = target.stat().st_size
     if image.size != (CANVAS, CANVAS) or size > MAX_BYTES:
         raise ValueError(f"bad preview {image.size} {size} bytes")
