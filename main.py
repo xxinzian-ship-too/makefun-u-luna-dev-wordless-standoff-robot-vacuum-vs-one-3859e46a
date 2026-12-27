@@ -4,6 +4,8 @@ No lettering anywhere. PIL shapes, 1024x1024, saved as preview.png."""
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from scene_helpers import blend_color, darken
 
 # Palette sanity via the hand-written helpers (does not alter the art):
